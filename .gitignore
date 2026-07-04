@@ -1,0 +1,14 @@
+# Large media files (skip from git tracking)
+media/*.wav
+media/*.mp4
+media/*.webm
+media/*.mp3
+media/*.m4a
+
+# Logs
+*.log
+openclaw/logs/
+
+# Python cache
+__pycache__/
+*.pyc

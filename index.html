@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于零点未来“AI+企业”四集视频、真实音画证据、Palantir 官方文档及作者开源项目形成的 Palantir 知识与学习框架。">
+  <title>Palantir × AI+企业：从数据到 Agent 操作层</title>
+  <link rel="stylesheet" href="series.css">
+  <link rel="stylesheet" href="reader-player.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Palantir · Ontology · AIP · FDE</p>
+      <h1>从数据到 Agent 操作层</h1>
+      <p class="deck">不是四份视频摘要的拼接，而是一套围绕“企业怎样让 AI 看懂业务、采取行动并持续落地”的完整学习框架。材料来自“零点未来”AI+企业四集、33 张真实关键帧、本地时间戳转写、Palantir 官方文档，以及作者的 GitHub 与 YouTube 公开内容。</p>
+      <div class="metrics" data-no-read>
+        <div class="metric"><strong>4 集</strong><span>完整系列身份确认</span></div>
+        <div class="metric"><strong>49:21</strong><span>真实音视频总时长</span></div>
+        <div class="metric"><strong>33 帧</strong><span>精选画面证据</span></div>
+        <div class="metric"><strong>40 / 17</strong><span>作者公开仓库 / 非 fork</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="toc" data-no-read aria-label="文章目录">
+      <a href="#method">方法</a>
+      <a href="#map">系列地图</a>
+      <a href="#episode-1">第一集</a>
+      <a href="#episode-2">第二集</a>
+      <a href="#episode-3">第三集</a>
+      <a href="#episode-4">第四集</a>
+      <a href="#synthesis">综合模型</a>
+      <a href="#author">作者生态</a>
+      <a href="#limits">边界</a>
+      <a href="#learning">学习路线</a>
+      <a href="#sources">来源</a>
+    </nav>
+
+    <article>
+      <section id="method">
+        <h2>先说明：这份整理怎样得到</h2>
+        <p class="lead">第一轮由 OpenClaw 在专用会话中识别合集、检索作者账号与开源项目并形成研究底稿；随后使用 Bilibili 官方播放接口取得前三集真实视频，本地 Whisper 建立时间戳转写，每 30 秒抽取扫描帧，再按论点选择关键画面。第四集沿用此前逐帧核查的 12 张证据图。</p>
+        <div class="evidence-key" data-no-read>
+          <span class="tag audio">音频：作者说了什么</span>
+          <span class="tag visual">画面：屏幕多告诉了什么</span>
+          <span class="tag external">外部：一手资料如何核验</span>
+          <span class="tag analysis">分析：由三者推导的框架</span>
+        </div>
+        <div class="callout">
+          <strong>证据原则：</strong>视频中的数字、分类和判断先视为作者主张；只有经过官方文档、代码或当前公开数据核验的内容才标为外部事实。README 中的测试数量、功能清单和职业身份属于项目或作者自述，不能自动升级为独立验证事实。
+        </div>
+      </section>
+
+      <section id="map">
+        <h2>四集不是并列，而是一条递进链</h2>
+        <div class="series-map">
+          <div class="card">
+            <span class="num">1</span>
+            <h3>为什么</h3>
+            <p>Ontology 如何把企业数据翻译成业务对象、关系、规则与动作，使 AI 不只是“会回答”。</p>
+            <p><a href="https://www.bilibili.com/video/BV1dK5j6VEWU">BV1dK5j6VEWU · 10:38</a></p>
+          </div>
+          <div class="card">
+            <span class="num">2</span>
+            <h3>怎样构建</h3>
+            <p>LLM 建 Ontology 面临什么障碍，五类构建方法应怎样按风险和成熟度选择。</p>
+            <p><a href="https://www.bilibili.com/video/BV1UbL46wEwm">BV1UbL46wEwm · 12:46</a></p>
+          </div>
+          <div class="card">
+            <span class="num">3</span>
+            <h3>谁来落地</h3>
+            <p>FDE 为什么同时需要现场理解、工程交付和产品抽象，以及这种模式何时值得使用。</p>
+            <p><a href="https://www.bilibili.com/video/BV1QkVf6RE5T">BV1QkVf6RE5T · 11:32</a></p>
+          </div>
+          <div class="card">
+            <span class="num">4</span>
+            <h3>具体怎么做</h3>
+            <p>CSV、JSON、PDF 如何通过连接、转换、校验与映射，成为可供业务和 Agent 使用的 Ontology。</p>
+            <p><a href="https://www.bilibili.com/video/BV1L4Ek68EWc">BV1L4Ek68EWc · 14:25</a></p>
+          </div>
+        </div>
+        <div class="flow" aria-label="系列统一模型">
+          <div>原始数据</div>
+          <div>可信数据资产</div>
+          <div>Ontology 语义层</div>
+          <div>Action / AIP Agent</div>
+          <div>反馈与治理</div>
+        </div>
+        <p>这条链解决的是五个不同问题：数据能否接入、事实能否持续可信、AI 能否理解业务含义、系统能否安全行动、组织能否把一次项目沉淀为可复用能力。任何一层缺失，所谓“企业 Agent”都容易退化成演示。</p>
+      </section>
+
+      <section id="episode-1">
+        <h2>第一集：Ontology 不是目录，而是企业的操作语义</h2>
+        <p class="lead">第一集最重要的贡献，是把 Ontology 从抽象名词还原为一个可操作模型：对象告诉系统“世界里有什么”，关系告诉系统“它们怎样相连”，逻辑告诉系统“怎样判断”，动作告诉系统“允许做什么”。</p>
+
+        <h3>从数据库语言翻译成业务语言</h3>
+        <p><span class="tag audio">音频 02:32</span> 作者把 Dataset、Row、Column、Join 分别对应到 Object Type、Object、Property、Link Type。<span class="tag visual">画面</span> 不只展示这四项，还同时列出 Action Type、Ontology、Function，说明语义层并不是给表格换名字，而是在数据模型上继续叠加规则和操作能力。</p>
+
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-1/key-01-data-to-ontology.jpg" alt="数据概念到 Ontology 概念的映射">
+            <figcaption>约 02:30。画面补全了旁白：Object、Property、Link 只是核心数据语言，Action 与 Function 才使它走向“可操作”。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-1/key-02-three-step-build.jpg" alt="Ontology 三步搭建方法">
+            <figcaption>约 03:00。作者把构建过程压缩为定义名词、绑定逻辑、配置动作；这是一套教学模型，而不是 Palantir 官方规定的唯一实施顺序。</figcaption>
+          </figure>
+        </div>
+
+        <h3>为什么仅靠 RAG 不够</h3>
+        <p><span class="tag audio">音频 04:24–05:24</span> 视频使用“OAG”来对比传统 RAG：RAG 主要取回文本片段，Ontology-aware 的系统查询结构化业务对象与关系，并能进入审批和执行流程。<span class="tag analysis">分析</span> 这里真正的分水岭不是缩写，而是系统是否拥有稳定身份、关系、权限和可审计动作。“OAG”应视为作者的解释性术语，不能当作行业统一标准。</p>
+
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-1/key-03-ontology-aip.jpg" alt="RAG 与 Ontology-aware generation 对比">
+            <figcaption>约 04:30。画面把两条路径放在同一问题下比较：文本检索产生答案，对象查询则可连接业务关系与 Function。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-1/key-04-oag-human-loop.jpg" alt="OAG 与 Human in the Loop">
+            <figcaption>约 05:30。作者把结构化业务检索与 Human-in-the-Loop 并置，强调“可行动”必须与“人类审批”同时出现。</figcaption>
+          </figure>
+        </div>
+
+        <h3>真正闭环：检测、分析、优化、审批、执行</h3>
+        <p>供应链案例把 Ontology 与 AIP 连接起来：IoT 或库存规则触发异常，系统计算影响并生成方案，人类选择或审批，Action 再执行采购、通知与记录。这比“问答机器人”多出的，是状态变化和责任边界。</p>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-1/key-05-supply-chain-workflow.jpg" alt="AIP Agent 五步闭环">
+            <figcaption>约 06:00。五步闭环中 AI 并未包办一切：异常检测和执行可自动化，方案选择仍明确保留人类节点。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-1/key-06-deployment-stages.jpg" alt="Palantir 式落地五阶段">
+            <figcaption>约 07:30。Discovery、Bootcamp、Pilot、Production、Scale 显示企业落地不是一次模型接入，而是用例验证后逐步扩展。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="episode-2">
+        <h2>第二集：LLM 能提取 Ontology，但“能做”不等于“能生产”</h2>
+        <p class="lead">第二集给出了全系列最可迁移的方法论：不要问“LLM 能不能建本体”，而要问“在当前场景中，需要什么约束、验证、版本管理与人工参与”。</p>
+
+        <h3>先面对四个障碍</h3>
+        <div class="grid-2">
+          <div class="card"><h3>未知类型空间</h3><p>建模之前往往并不知道领域里有 10 类还是 1000 类对象。</p></div>
+          <div class="card"><h3>幻觉</h3><p>模型可能创造原文不存在的概念、关系或事实。</p></div>
+          <div class="card"><h3>粒度</h3><p>过宽没有决策价值，过细又使维护成本失控。</p></div>
+          <div class="card"><h3>缺少标准答案</h3><p>Ontology 是面向用途的设计，不存在脱离场景的唯一正确结构。</p></div>
+        </div>
+        <figure>
+          <img src="frames/episode-2/key-01-four-challenges.jpg" alt="LLM 构建 Ontology 的四道坎">
+          <figcaption>约 02:00。画面把“类型未知、幻觉、粒度、验证”列为四个独立问题，说明模型输出格式正确并不等于建模正确。</figcaption>
+        </figure>
+
+        <h3>作者归纳的五种流派</h3>
+        <table>
+          <thead><tr><th>方法</th><th>核心机制</th><th>适合场景</th><th>主要风险</th></tr></thead>
+          <tbody>
+            <tr><td>拆解派</td><td>实体抽取 → 关系抽取 → 合并归一 → 双重验证 → 入库</td><td>生产系统、高可靠要求</td><td>工程复杂、链路长</td></tr>
+            <tr><td>聚类派</td><td>先从数据发现概念簇，再让 LLM 命名和组织</td><td>类型空间未知的新领域</td><td>聚类质量决定上限</td></tr>
+            <tr><td>两步走派</td><td>先列概念，再整理层级或关系</td><td>快速形成可讨论草案</td><td>缺乏在线验证与版本治理</td></tr>
+            <tr><td>框架派</td><td>以 Wikidata 或行业 Schema 约束提取</td><td>医疗、法律、电力等标准领域</td><td>既有框架可能限制新概念</td></tr>
+            <tr><td>直给派</td><td>一个 Prompt 端到端输出 Ontology</td><td>半小时级 PoC</td><td>幻觉与结果波动最高</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          这“五派”是作者为教学归纳的分类，不是公认标准。它的价值在于形成决策坐标：探索性、幻觉风险、工程成本、验证机制和持续维护，而不是背住五个名字。
+        </div>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-2/key-02-pipeline-school.jpg" alt="拆解派流水线">
+            <figcaption>约 03:00。拆解派把 LLM 限制在可检查的小任务中；画面明确把“双重验证”放在知识入库之前。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-2/key-05-five-schools.jpg" alt="五种方法比较表">
+            <figcaption>约 07:30。画面比较幻觉、工程复杂度、验证、版本、Token 与工业实践，让选择从“喜好”变成权衡。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-2/key-06-decision-guide.jpg" alt="按场景选择 Ontology 构建方法">
+            <figcaption>约 08:00。PoC、未知领域、生产系统、行业标准和持续更新分别指向不同路径。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-2/key-08-ontoprompt-entities.jpg" alt="OntoPrompt 实体管理界面">
+            <figcaption>约 12:00。实体类型、属性、关联和置信度进入可编辑界面，说明作者并不主张“一键生成后直接使用”。</figcaption>
+          </figure>
+        </div>
+
+        <h3>从视频演示到开源系统</h3>
+        <p>视频后段展示 OntoPrompt：领域 Prompt、模型配置、文档上传、置信度阈值、跨文档验证、实体编辑、规则与 Action。当前仓库正式名称是 <a href="https://github.com/jingw2/nano-ontoprompt">jingw2/nano-ontoprompt</a>。它不是 Palantir 官方产品，也不叫 nano-palantir；更准确的定位是“受 Foundry 启发的轻量 Ontology 工程实验平台”。</p>
+      </section>
+
+      <section id="episode-3">
+        <h2>第三集：FDE 的核心不是驻场，而是把差异变成产品能力</h2>
+        <p class="lead">第三集把前两集的技术问题转成组织问题：谁来进入客户现场，把模糊业务拆成可运行系统，同时把一次性交付中反复出现的模式抽象回产品？</p>
+
+        <h3>三个必要元素</h3>
+        <p><span class="tag audio">音频 01:17–01:59</span> 作者给出的定义包含三个条件：人在客户现场；填补产品与需求之间的鸿沟；交付的是可运行软件而非报告。<span class="tag visual">画面</span> 三项被并排展示，表明“会沟通”或“会写代码”单独都不足以构成 FDE。</p>
+        <figure>
+          <img src="frames/episode-3/key-01-three-elements.jpg" alt="FDE 三个要素">
+          <figcaption>约 01:30。现场、补鸿沟、交付运行软件共同构成作者对 FDE 的最低定义。</figcaption>
+        </figure>
+
+        <h3>工作循环：Audit → Evals → Deploy</h3>
+        <p>Audit 不是泛泛需求访谈，而是决定哪些步骤应该由 AI、确定性代码或人类分别处理；Evals 把人类解决过程拆成可评分步骤；Deploy 则从最低权限开始，逐步允许读数据、写工单、写代码或推 PR。这里和第一集的 Ontology/Auth/Action 形成呼应：FDE 负责把制度边界变成工程边界。</p>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-3/key-02-time-allocation.jpg" alt="FDE 时间分配">
+            <figcaption>约 03:00。视频引用的调查图给出 47% 客户现场、31% 写代码、22% 内部协调。属于视频引用数据，本文未独立复现调查样本。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-3/key-03-echo-delta.jpg" alt="Echo 和 Delta 双团队">
+            <figcaption>约 05:00。Echo 偏需求、关系和行业判断，Delta 偏原型、代码和交付；这比要求一个“全能英雄”更接近可扩展组织。</figcaption>
+          </figure>
+        </div>
+
+        <h3>为什么 AI 时代重新需要 FDE</h3>
+        <div class="grid-2">
+          <div class="card"><h3>模型商品化</h3><p>竞争优势从模型本身转向场景选择、数据和交付。</p></div>
+          <div class="card"><h3>产品形态未定</h3><p>Agent 究竟是聊天框、工作流、插件还是操作层，需要现场发现。</p></div>
+          <div class="card"><h3>能力与采用有鸿沟</h3><p>客户关心的是采购单、库存和工单能否处理，而不是基准分数。</p></div>
+          <div class="card"><h3>Token 经济</h3><p>每次推理有成本，现场工程要判断何时用大模型、小模型或普通代码。</p></div>
+        </div>
+
+        <h3>并非每家公司都该采用 FDE</h3>
+        <p>视频给出三个同时成立的条件：产品形态尚无标准答案；客户之间高度异质；单个合同足以覆盖高成本现场团队。缺少其中任何一项，标准 SaaS 往往更健康。更关键的检验是：现场经验有没有回流成产品能力？如果每个项目都从零开始，FDE 只是换了新标题的咨询外包。</p>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-3/key-05-transition-backgrounds.jpg" alt="适合转型 AI FDE 的三类背景">
+            <figcaption>约 08:00。咨询/产品、软件工程、创业核心成员各有起点，也各有明显短板；不存在只靠“学会 Prompt”完成转型的路线。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-3/key-06-when-fde.jpg" alt="采用 FDE 的三个条件">
+            <figcaption>约 09:30。没有标准产品、市场高度异质、合同金额足够大，三项缺一不可。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="episode-4">
+        <h2>第四集：让文件成为 Ontology，是一条数据生产线</h2>
+        <p class="lead">第四集补上前三集的地基：Ontology 不是让 LLM 直接读取一堆文件，而是将来源不同、结构不同、更新节奏不同的数据加工成可追踪、可校验、可持续映射的资产。</p>
+
+        <h3>三种数据，三条管线</h3>
+        <table>
+          <thead><tr><th>输入</th><th>主要处理</th><th>输出</th><th>关键风险</th></tr></thead>
+          <tbody>
+            <tr><td>航班 CSV</td><td>Schema、类型转换、去重、清洗</td><td>Clean Flights</td><td>列含义与主键质量</td></tr>
+            <tr><td>预订 JSON</td><td>Explode 嵌套数组、拆表、建立关联键</td><td>Passenger / Booking</td><td>层级和关系丢失</td></tr>
+            <tr><td>维修 PDF</td><td>MediaSet、OCR/多模态、Markdown、字段提取、人工复核</td><td>Clean Maintenance</td><td>识别错误进入业务层</td></tr>
+          </tbody>
+        </table>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-4/01-source-data.png" alt="CSV JSON PDF 三类数据源">
+            <figcaption>约 00:55。画面直接展示 CSV 列、JSON 嵌套和扫描 PDF，解释为什么不能用一条通用转换链。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-4/04-pipeline-builder.png" alt="三条数据管线">
+            <figcaption>约 04:10。三条并行 Pipeline 是整集的路线图：统一的不是处理方式，而是可追踪的输出标准。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-4/05-json-explode.png" alt="JSON Explode 前后">
+            <figcaption>约 05:00。嵌套 JSON 被展开成可通过 booking_id 关联的表；画面比“炸开”这个口头比喻更精确。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-4/06-aip-document-intel.png" alt="非结构化文档处理流程">
+            <figcaption>约 05:30。Human-in-the-loop 被画成独立步骤，说明复核不是附加选项，而是数据质量门。</figcaption>
+          </figure>
+        </div>
+
+        <h3>从表到业务对象</h3>
+        <p>数据完成清洗后，才进入 Object Type、Property、Link Type 和 Action Type 的映射。视频中的“One Object Type = One Table”适合作为入门心智模型，但官方产品允许更复杂的数据源和映射方式；把它写成绝对技术限制会误导。</p>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-4/07-ontology-mapping.png" alt="表到 Ontology 的映射">
+            <figcaption>约 06:28。Table/Row/Column/Join 与 Object Type/Object/Property/Link Type 的对照，是四集共同语言的核心单帧。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-4/10-wide-table-fde.png" alt="宽表拆成业务对象">
+            <figcaption>约 10:30。500 列宽表拆成 Orders、Products、Logistics 等对象；最难的不是写转换代码，而是业务边界判断。</figcaption>
+          </figure>
+        </div>
+
+        <h3>视频末尾的项目不是花絮</h3>
+        <div class="frame-grid">
+          <figure>
+            <img src="frames/episode-4/11-ontoprompt-repo.png" alt="nano-ontoprompt GitHub 仓库">
+            <figcaption>约 12:50。仓库画面为作者身份和项目名称提供视觉线索，进一步检索后确认 canonical repo 为 jingw2/nano-ontoprompt。</figcaption>
+          </figure>
+          <figure>
+            <img src="frames/episode-4/12-ontoprompt-app.png" alt="nano-ontoprompt 应用">
+            <figcaption>约 13:15。可交互的 Pipeline、连接器、转换和输出节点证明作者正在把系列观点产品化，而非只做内容解释。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="synthesis">
+        <h2>四集合在一起，得到一套企业 AI 操作系统模型</h2>
+        <p>系列的统一命题可以浓缩为一句话：<strong>企业 AI 的难点不是让模型更会说，而是让它在可信数据、明确语义、受控动作和组织反馈中工作。</strong></p>
+        <div class="grid-3">
+          <div class="card"><h3>事实层</h3><p>连接、清洗、版本、血缘、质量与增量更新，保证系统操作的不是临时拼凑数据。</p></div>
+          <div class="card"><h3>语义层</h3><p>对象、属性、关系和逻辑让机器与业务人员谈论同一个现实世界。</p></div>
+          <div class="card"><h3>操作层</h3><p>Action、权限、审批和审计把“建议”变成可治理的状态变化。</p></div>
+          <div class="card"><h3>智能层</h3><p>LLM 负责理解、抽取、推理和生成，但受到 Schema、工具与规则约束。</p></div>
+          <div class="card"><h3>交付层</h3><p>FDE 在现场发现真实流程，构建最小闭环并验证价值。</p></div>
+          <div class="card"><h3>产品反馈层</h3><p>跨客户反复出现的“最后一公里”被抽象回平台，避免永远做定制咨询。</p></div>
+        </div>
+        <div class="callout">
+          <strong>最容易漏掉的关系：</strong>第二集解决“怎样从文档发现语义”，第四集解决“怎样从数据生产可信事实”，第三集解决“怎样把两者嵌入组织”，第一集才是在最上层解释“为什么它能成为 Agent 的操作基础”。四集缺一集，模型都会残缺。
+        </div>
+      </section>
+
+      <section id="author">
+        <h2>作者的 GitHub 与 YouTube：系列背后的工程轨迹</h2>
+        <p class="lead">B站视频描述直接链接 X 账号 <a href="https://x.com/jingwangtalk">@jingwangtalk</a> 与 YouTube <a href="https://www.youtube.com/@zeropointfuture">@zeropointfuture</a>；GitHub 账号 <a href="https://github.com/jingw2">jingw2</a> 的公开资料又链接这些内容渠道。账号关联证据很强，但作者中文姓名、雇主和公司注册信息均不应猜测。</p>
+
+        <h3>GitHub：不只一个 Ontology 项目</h3>
+        <p>GitHub API 在 2026-07-04 返回 40 个公开仓库，其中 17 个为非 fork。OpenClaw 第一轮报告中的“6 个仓库”属于不完整统计，已纠正。</p>
+        <div class="project-grid">
+          <div class="card">
+            <h3><a href="https://github.com/jingw2/nano-ontoprompt">nano-ontoprompt</a></h3>
+            <p>把 Data Connection、Pipeline、Curated Dataset、Ontology Mapping、Logic、Action 和质量审计连接起来，是四集理念最直接的工程载体。</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://github.com/jingw2/microharness">microharness</a></h3>
+            <p>约 500 行、六层 Agent Harness，包含多模型、工具安全、人工确认和跨会话记忆。它补充了 Ontology 之外的“Agent 怎样循环执行”。</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://github.com/jingw2/chatbi">chatbi</a></h3>
+            <p>自然语言到 SQL、校验、RLS、审计、图表和建议，代表语义与治理数据如何被下游业务应用消费。</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://github.com/jingw2/llm-wiki-template">llm-wiki-template</a></h3>
+            <p>围绕来源摄取、场景页、综合与健康检查组织知识，体现“知识不是一次回答，而是可维护资产”的另一条实践线。</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://github.com/jingw2/zerofuturetech-skills">zerofuturetech-skills</a></h3>
+            <p>把文章、配图、发布和技能创建封装成 AgentSkills，显示作者正在把内容生产也视为可复用工作流。</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://github.com/jingw2/ontopilot">ontopilot</a></h3>
+            <p>当前仓库大小为 0，应视作占位或尚未公开实现；名称不能被当成功能证据。</p>
+          </div>
+        </div>
+
+        <h3>nano-ontoprompt 的真实边界</h3>
+        <p>仓库文档描述两条路径：Simple LLM Extraction 用于快速从文档提取图谱；Pipeline Mapping v2 用于连接、转换、Curated Dataset 和 Ontology 映射。Docker Compose 显示 PostgreSQL、Redis、Neo4j、MinIO、ChromaDB、FastAPI、Celery 和 React/Vite 的完整开发栈；同时也允许缺少部分基础设施时降级运行。</p>
+        <div class="callout warning">
+          README 所称“300+ pytest”没有在本次研究中实际运行；MIT 许可证也应以仓库 LICENSE 文件为准，而不能只看 API 的 license 字段。该项目适合学习 Foundry 式思想，但不具备 Palantir 商业平台的权限治理、运维规模、连接器生态和长期交付能力。
+        </div>
+
+        <h3>YouTube：不是“无法访问”，而是可核验的跨平台镜像</h3>
+        <p>通过频道页面初始数据确认 canonical channel ID 为 <code>UCqLwfevYegLQXPwnexFPWtg</code>。研究时页面列出 30 个视频，四集均有对应的双语标题版本：</p>
+        <table>
+          <thead><tr><th>B站集数</th><th>YouTube ID</th><th>标题增量</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="https://www.youtube.com/watch?v=Gp6TubaAq8A">Gp6TubaAq8A</a></td><td>Palantir Ontology: AI Operating System for Enterprise</td></tr>
+            <tr><td>2</td><td><a href="https://www.youtube.com/watch?v=NSrMx-syfaI">NSrMx-syfaI</a></td><td>Building Ontology with LLMs: Five Methods Compared</td></tr>
+            <tr><td>3</td><td><a href="https://www.youtube.com/watch?v=DGPuuKSrTCA">DGPuuKSrTCA</a></td><td>The Hottest Engineering Job You've Probably Never Heard Of</td></tr>
+            <tr><td>4</td><td><a href="https://www.youtube.com/watch?v=ts0xDU19w4w">ts0xDU19w4w</a></td><td>How Raw Files Actually Become Ontology Objects</td></tr>
+          </tbody>
+        </table>
+        <p>当前频道索引显示这四条是同一系列的跨平台发布，并未发现第五条专门以 Palantir 或 Ontology 为主题的视频。较新的 <a href="https://www.youtube.com/watch?v=h2uSWkS1IPY">Loop Engineering</a> 与 <a href="https://www.youtube.com/watch?v=MdhoWdIuDcs">MicroHarness</a> 则提供了 Agent 执行循环和 Harness 的后续工程线索，可视为“从语义层走向运行时”的延伸。</p>
+      </section>
+
+      <section id="limits">
+        <h2>必须保留的边界与纠错</h2>
+        <table>
+          <thead><tr><th>视频或项目说法</th><th>更严谨的表述</th></tr></thead>
+          <tbody>
+            <tr><td>“Object Type = 一张表”</td><td>适合作为入门映射模型，不是所有 Foundry 配置的硬限制。</td></tr>
+            <tr><td>“OAG”取代 RAG</td><td>它强调结构化对象和可执行关系；缩写属于作者的解释框架，不是统一官方术语。</td></tr>
+            <tr><td>五种 LLM 建本体流派</td><td>是作者依据论文和工程方法形成的教学分类，不是标准分类法。</td></tr>
+            <tr><td>FDE 岗位和薪酬增长数字</td><td>来自视频展示的二手调查与幻灯片，本文保留为作者引用，未独立复算。</td></tr>
+            <tr><td>作者是 Principal AI FDE</td><td>来自 GitHub profile 自述；雇主未公开，不推断具体公司。</td></tr>
+            <tr><td>nano-ontoprompt 已有 300+ 测试</td><td>README 自述；本次未运行测试套件。</td></tr>
+            <tr><td>GitHub 只有 6 个项目</td><td>已纠正：API 当前返回 40 个公开仓库、17 个非 fork；只有少数与本系列直接相关。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="learning">
+        <h2>把四集变成自己的学习路径</h2>
+        <ol class="timeline">
+          <li><strong>先画业务世界。</strong>选一个供应链或售后场景，列出 5 个 Object Type、每类 5 个 Property、至少 4 条 Link。</li>
+          <li><strong>再做可信数据层。</strong>准备 CSV、嵌套 JSON 和 PDF，各设计一条转换链，并为每一步写出质量门。</li>
+          <li><strong>比较五种构建方式。</strong>同一份小语料分别使用直给、两步、Schema-guided 和流水线方法，对比幻觉、粒度与维护成本。</li>
+          <li><strong>设计 Action。</strong>写清参数、提交条件、业务规则、副作用、权限、审批与审计记录。</li>
+          <li><strong>完成一个 Agent 闭环。</strong>让 Agent 只在 Ontology 和允许的 Action 中工作，故意注入错误数据和越权请求。</li>
+          <li><strong>模拟 FDE 交付。</strong>用 Audit → Evals → Deploy 完成一个最小用例，并记录哪些经验能抽象为产品功能。</li>
+          <li><strong>阅读作者项目。</strong>先运行 nano-ontoprompt 的轻量路径，再阅读 v2 Pipeline、ONTOLOGY.md 与 docker-compose；最后用 microharness 思考运行时安全。</li>
+        </ol>
+        <div class="callout">
+          <strong>最终检验：</strong>如果你的系统只能回答问题，它还是知识助手；如果它能基于可信对象采取受控行动，并且每一步可解释、可审批、可回滚、可审计，它才开始接近这四集共同描述的企业 Agent 操作层。
+        </div>
+      </section>
+
+      <section id="sources" class="references">
+        <h2>一级来源与研究材料</h2>
+        <ul class="refs">
+          <li><a href="https://space.bilibili.com/3546840945395908/channel/collectiondetail?sid=8091779">B站“AI+企业”合集</a></li>
+          <li><a href="https://www.youtube.com/@zeropointfuture/videos">YouTube @zeropointfuture 视频页</a></li>
+          <li><a href="https://www.palantir.com/docs/foundry/ontology/overview/">Palantir Ontology overview</a></li>
+          <li><a href="https://www.palantir.com/docs/foundry/data-connection/overview/">Palantir Data Connection</a></li>
+          <li><a href="https://www.palantir.com/docs/foundry/building-pipelines/pipeline-types/">Palantir Pipeline types</a></li>
+          <li><a href="https://www.palantir.com/docs/foundry/action-types/overview/">Palantir Action Types</a></li>
+          <li><a href="https://www.palantir.com/docs/foundry/aip/overview/">Palantir AIP overview</a></li>
+          <li><a href="https://www.palantir.com/careers/roles/forward-deployed-software-engineer/">Palantir Forward Deployed Software Engineer</a></li>
+          <li><a href="https://github.com/jingw2">jingw2 GitHub profile</a></li>
+          <li><a href="https://github.com/jingw2/nano-ontoprompt">nano-ontoprompt repository</a></li>
+          <li><a href="https://github.com/jingw2/nano-ontoprompt/blob/master/README_zh.md">nano-ontoprompt 中文说明</a></li>
+          <li><a href="https://github.com/jingw2/nano-ontoprompt/blob/master/ONTOLOGY.md">ONTOLOGY.md 架构指南</a></li>
+          <li><a href="https://github.com/jingw2/nano-ontoprompt/blob/master/docker-compose.v2.yml">nano-ontoprompt 服务栈</a></li>
+          <li><a href="https://github.com/jingw2/microharness">microharness repository</a></li>
+          <li><a href="https://github.com/jingw2/chatbi">ChatBI repository</a></li>
+        </ul>
+        <p class="method">研究日期：2026-07-04。原始逐集笔记、时间戳转写、证据台账、媒体元数据和全部扫描帧保存在本目录。动态数据仅代表研究时点。</p>
+      </section>
+    </article>
+  </main>
+
+  <footer data-no-read>
+    <p>Research-enhanced series synthesis · OpenClaw observation + local audio/visual verification + primary sources</p>
+  </footer>
+
+  <script>
+    window.HTML_READING_PLAYER_CONFIG = {
+      root: "main",
+      selector: "article h2, article h3, article p, article li, article td",
+      exclude: "nav, figure, figcaption, .references, .tag, [data-no-read]",
+      lang: "zh-CN",
+      autoScroll: true
+    };
+  </script>
+  <script src="reader-player.js"></script>
+</body>
+</html>
